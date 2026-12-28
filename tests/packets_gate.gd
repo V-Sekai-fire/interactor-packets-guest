@@ -23,7 +23,7 @@ func _end(line: String, code: int) -> void:
 
 
 func _build(control: String) -> Object:
-	var src: String = FileAccess.get_file_as_string("res://packets.sgd")
+	var src: String = FileAccess.get_file_as_string("res://guest/packets.sgd")
 	if control != "" and PLANTS[control][0] != "":
 		if src.count(PLANTS[control][0]) != 1:
 			return null
