@@ -2,6 +2,10 @@
 
 The entity Packet codec as a SafeGDScript sandbox guest, and the order of a body's 21 parts on the wire.
 
+## What it is for
+
+It lets a SafeGDScript host read and write the entity Packet, with the fields of `contract-entity-packet`, for a whole body.
+
 ## What is here
 
 - `packets.sgd`: the 16 integer fields of a Packet, the swing-twist rotation code, and a body of the muscle skeleton to and from a Packet in the contract's frame for MuJoCo.
@@ -10,6 +14,13 @@ The entity Packet codec as a SafeGDScript sandbox guest, and the order of a body
 - `docs/packets.md`: the calls, the part table, and how a position stays right to under a hair at solar-system distances.
 
 A position is whole micrometres on the wire. The codec takes a whole-number origin and no absolute position ever passes through a float.
+
+## Build and run
+
+There is nothing to build ahead: the sandbox compiles the script when it loads it. Run the gate with a double-precision editor that has the sandbox built in:
+
+    godot --headless --path . -s tests/packets_gate.gd
+    godot --headless --path . -s tests/proof_gate.gd
 
 ## The other parts
 
@@ -33,6 +44,10 @@ Guests are SafeGDScript and gates are GDScript run on a double-precision editor 
 built in. A gate prints a `RESULT:` line and has controls that must fail. Comments are at most 3%
 of a file's lines, which `tools/comment_density.exs` of `interactor-presence-gates` checks, and
 the explanation is in the documentation.
+
+## Status
+
+The gates are run by hand. The hosted check covers file hygiene only.
 
 ## Licence
 
